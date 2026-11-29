@@ -1,0 +1,21 @@
+substitutions:
+  name: test-sht45
+  device_ssid: "Test Sensor"
+  device_description: "SHT45 Sensor ESP32 AC Relay Board Arduino"
+  friendly_name: "Test Sensor" # Put the name that you want to see in Home Assistant.
+  # switch1b1_topic: ashishswitch1/button/1/command
+  # switch1b2_topic: ashishswitch1/button/2/command
+  sensor_icon: "hue:ceiling-aurelle"
+  api_key: !secret testsensor_noise_key
+  project_name: "diy.ac_relay_board_bme680-bsec-esp32-arduino"
+  project_version: "1.0"
+
+packages:
+  - !include packages/base/debug.yaml
+  - !include packages/devices/sensor-test-sht45-esp32.yaml
+  - !include packages/common/api.yaml
+  - !include packages/common/mqtt.yaml
+  - !include packages/common/binary-sensor.yaml
+  - !include packages/common/button.yaml
+  - !include packages/common/text-sensor.yaml
+  - !include packages/sensor/sht4x.yaml

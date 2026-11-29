@@ -1,5 +1,5 @@
 substitutions:
-  name: "lowerloftstairssensor"
+  name: "spare2motion"
   device_ssid: "LLS Motion"
   device_description: "Tuya ZY-M100 Motion Sensor ESP32-C3"
   friendly_name: "Lower Loft Stairs Motion" # Put the name that you want to see in Home Assistant.

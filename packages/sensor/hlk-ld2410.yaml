@@ -27,12 +27,6 @@ sensor:
                 (minutes ? to_string(minutes) + "m " : "") +
                 (to_string(seconds) + "s")
               ).c_str();
-  - platform: template
-    name: ${friendly_name} ESP32 Internal Temperature
-    id: temp
-    lambda: return temperatureRead();
-    unit_of_measurement: °C
-    accuracy_decimals: 2
   - platform: ld2410
     light:
       name: Light

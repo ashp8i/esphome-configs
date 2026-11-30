@@ -9,9 +9,8 @@ esphome:
     board_build.flash_mode: dio
 
 esp32:
-  board: esp32-s3-devkitc-1
-  variant: esp32s3
-  flash_size: 16MB
+  board: esp32-c6-devkitc-1
+  variant: esp32c6
   framework:
     type: esp-idf
 

@@ -1,0 +1,27 @@
+substitutions:
+  name: lowerloftstairsmotion
+  device_ssid: "LLS Motionr"
+  device_description: "ESP32 AC Relay Board Arduino Motion Sensor"
+  friendly_name: "Lower Loft Stairs Motion" # Put the name that you want to see in Home Assistant.
+  # switch1b1_topic: ashishswitch1/button/1/command
+  # switch1b2_topic: ashishswitch1/button/2/command
+  sensor_icon: "hue:ceiling-aurelle"
+  api_key: !secret llsmotion_noise_key
+  project_name: "diy.ac_relay_board_bme680-bsec-esp32-arduino"
+  project_version: "1.0"
+
+packages:
+  - !include packages/base/debug.yaml
+  - !include packages/devices/sensor.megasensor-ld2450-esp32.yaml
+  - !include packages/common/api.yaml
+  - !include packages/common/mqtt.yaml
+  - !include packages/global/hlk-ld2450.yaml
+  - !include packages/scripts/hlk-ld2450-globals.yaml
+  - !include packages/binary-sensor/hlk-ld2450.yaml
+  - !include packages/sensor/hlk-ld2450.yaml
+  - !include packages/switch/hlk-ld2450.yaml
+  - !include packages/number/hlk-ld2450-globals.yaml
+  - !include packages/button/hlk-ld2450.yaml
+  - !include packages/text-sensor/hlk-ld2450.yaml
+  - !include packages/select/hlk-ld2450.yaml
+  - !include packages/automation/mmwave.hlk-ld2450.yaml

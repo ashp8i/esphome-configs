@@ -97,7 +97,7 @@ sensor:
         name: Zone-3 Moving Target Count
   - platform: bmp3xx_i2c
     temperature:
-      name: "Temperature"
+      name: "Temperature (BMP388)"
       oversampling: 16x
       internal: true
     pressure:

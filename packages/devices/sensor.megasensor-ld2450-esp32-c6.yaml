@@ -48,7 +48,7 @@ ld2450:
 #SCD41 - CO2
 
 i2c:
-  sda: GPIO6
-  scl: GPIO7
+  sda: GPIO8
+  scl: GPIO9
   scan: true
   

@@ -43,6 +43,6 @@ packages:
   - !include packages/number/hlk-ld2410-globals.yaml
   - !include packages/button/hlk-ld2410.yaml
   - !include packages/text-sensor/hlk-ld2410.yaml
-  - !include packages/text-sensor/megasensor.yaml
+#  - !include packages/text-sensor/megasensor.yaml
   - !include packages/select/hlk-ld2410.yaml
   - !include packages/automation/mmwave.hlk-ld2410.yaml

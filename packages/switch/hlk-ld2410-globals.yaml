@@ -1,5 +1,7 @@
 switch:
   - platform: ld2410
+    engineering_mode:
+      name: Engineering mode
     bluetooth:
       id: ld2410_bluetooth
       name: "Bluetooth"

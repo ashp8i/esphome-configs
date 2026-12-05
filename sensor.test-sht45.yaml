@@ -19,4 +19,4 @@ packages:
   - !include packages/common/button.yaml
   - !include packages/common/text-sensor.yaml
   - !include packages/sensor/sht4x.yaml
-  - !include packages/text-sensor/megasensor-ld2450-bme680.yaml
+  - !include packages/text-sensor/bme680.yaml

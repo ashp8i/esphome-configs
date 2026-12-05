@@ -24,12 +24,10 @@ packages:
   - !include packages/global/hlk-ld2410.yaml
   - !include packages/scripts/hlk-ld2410-globals.yaml
   - !include packages/binary-sensor/hlk-ld2410.yaml
-#  - !include packages/sensor/hlk-ld2410.yaml
-  - !include packages/sensor/megasensor.yaml
+  - !include packages/sensor/megasensor-ld2410-sht45-bmp388-bme680.yaml
   - !include packages/switch/hlk-ld2410-globals.yaml
   - !include packages/number/hlk-ld2410-globals.yaml
   - !include packages/button/hlk-ld2410.yaml
-#  - !include packages/text-sensor/hlk-ld2410.yaml
-  - !include packages/text-sensor/megasensor.yaml
+  - !include packages/text-sensor/megasensor-ld2410-sht45-bmp388-bme680.yaml
   - !include packages/select/hlk-ld2410.yaml
   - !include packages/automation/mmwave.hlk-ld2410.yaml

@@ -17,6 +17,6 @@ packages:
   - !include packages/common/mqtt.yaml
   - !include packages/common/binary-sensor.yaml
   - !include packages/common/button.yaml
-  - !include packages/common/text-sensor.yaml
+#  - !include packages/common/text-sensor.yaml
   - !include packages/sensor/sht4x.yaml
   - !include packages/text-sensor/bme680.yaml

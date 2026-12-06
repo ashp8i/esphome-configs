@@ -1,0 +1,176 @@
+sensor:
+  # WiFi Signal sensor.
+  - platform: wifi_signal
+    name: ${friendly_name} Signal strength
+    update_interval: 300s
+    internal: true
+  # Uptime Sensor
+  - platform: uptime
+    name: "${friendly_name} Uptime"
+    id: uptime_sensor
+    update_interval: 360s
+    on_raw_value:
+      then:
+        - text_sensor.template.publish:
+            id: uptime_human
+            state: !lambda |-
+              int seconds = round(id(uptime_sensor).get_raw_state());
+              int days = seconds / (24 * 3600);
+              seconds = seconds % (24 * 3600);
+              int hours = seconds / 3600;
+              seconds = seconds % 3600;
+              int minutes = seconds /  60;
+              seconds = seconds % 60;
+              return (
+                (days ? to_string(days) + "d " : "") +
+                (hours ? to_string(hours) + "h " : "") +
+                (minutes ? to_string(minutes) + "m " : "") +
+                (to_string(seconds) + "s")
+              ).c_str();
+  - platform: ld2410
+    light:
+      name: Light
+    moving_distance:
+      name: Moving Distance
+    still_distance:
+      name: Still Distance
+    moving_energy:
+      name: Move Energy
+    still_energy:
+      name: Still Energy
+    detection_distance:
+      name: Detection Distance
+    g0:
+      move_energy:
+        name: G0 move energy
+      still_energy:
+        name: G0 still energy
+    g1:
+      move_energy:
+        name: G1 move energy
+      still_energy:
+        name: G1 still energy
+    g2:
+      move_energy:
+        name: G2 move energy
+      still_energy:
+        name: G2 still energy
+    g3:
+      move_energy:
+        name: G3 move energy
+      still_energy:
+        name: G3 still energy
+    g4:
+      move_energy:
+        name: G4 move energy
+      still_energy:
+        name: G4 still energy
+    g5:
+      move_energy:
+        name: G5 move energy
+      still_energy:
+        name: G5 still energy
+    g6:
+      move_energy:
+        name: G6 move energy
+      still_energy:
+        name: G6 still energy
+    g7:
+      move_energy:
+        name: G7 move energy
+      still_energy:
+        name: G7 still energy
+    g8:
+      move_energy:
+        name: G8 move energy
+      still_energy:
+        name: G8 still energy
+  # 1. BMP388 — Barometric Pressure Only (Change-Driven)
+  - platform: bmp3xx_i2c
+    address: 0x77
+    update_interval: 15s
+    temperature:
+      name: "BMP388 Internal Temp"
+      internal: true
+      oversampling: 2x
+    pressure:
+      name: "Pressure"
+      oversampling: 16x
+      id: barometric_pressure
+      filters:
+        - sliding_window_moving_average:
+            window_size: 4
+            send_every: 1
+        - delta: 0.15
+  # 2. SHT45 — Primary Temp & Humidity (Change-Driven)
+  - platform: sht4x
+    address: 0x44
+    update_interval: 15s
+    temperature:
+      name: "Temperature"
+      id: temperature
+      filters:
+        - delta: 0.1 # Only publish on >= 0.1 °C change
+    humidity:
+      name: "Humidity"
+      id: humidity
+      filters:
+        - delta: 0.5 # Only publish on >= 0.5 % RH change
+  # 3. Built-in Absolute Humidity calculation (outputs in g/m³)
+  - platform: absolute_humidity
+    name: "Room Absolute Humidity"
+    temperature: temperature
+    humidity: humidity
+    equation: WOBUS # Default and most accurate equation (options: WOBUS, BUCK, TETENS)
+  # 4. Built-in Dew Point calculation (outputs in °C)
+  - platform: dew_point
+    name: "Room Dew Point"
+    temperature: temperature
+    humidity: humidity
+  # 5. BME680
+  - platform: bme680
+    temperature:
+      id: temperature_bme680
+      name: "Temperature (BME680)"
+      oversampling: 16x
+      internal: true
+    pressure:
+      name: "Pressure (BME680)"
+      internal: true
+    humidity:
+      id: humidity_bme680
+      name: "Humidity (BME680)"
+      internal: true # Hide if SHT45 is your primary humidity output; remove if keeping it
+      filters:
+        - delta: 0.5
+    gas_resistance:
+      id: gas_resistance
+      name: "Gas Resistance"
+      filters:
+        - delta: 500 # Adjust in Ohms to match your typical baseline swing
+    address: 0x76
+    update_interval: 60s
+  - platform: template
+    name: "Indoor Air Quality"
+    id: iaq
+    icon: "mdi:gauge"
+    unit_of_measurement: "IAQ"
+    state_class: "measurement"
+    update_interval: 60s
+    lambda: |-
+      float r = id(gas_resistance).state;
+      float h = id(humidity).state;
+      if (isnan(r) || isnan(h) || r <= 0.0f) {
+        return {};
+      }
+      // Raw compensated gas index (typically ~9-17)
+      float comp = log(r) + 0.04f * h;
+      // Tune 'clean_ref' to your typical clean-air 'comp' value (higher resistance = cleaner air)
+      const float clean_ref = 14.0f;
+      // Map drop below clean_ref onto a 0-500 scale (0 = cleanest, higher = worse)
+      float score = (clean_ref - comp) * 100.0f;
+      if (score < 0.0f) score = 0.0f;
+      if (score > 500.0f) score = 500.0f;
+      return score;
+    filters:
+      - delta: 2.0

@@ -1,0 +1,95 @@
+sensor:
+  # WiFi Signal sensor.
+  - platform: wifi_signal
+    name: ${friendly_name} Signal strength
+    update_interval: 300s
+    internal: true
+  # Uptime Sensor
+  - platform: uptime
+    name: "${friendly_name} Uptime"
+    id: uptime_sensor
+    update_interval: 360s
+    on_raw_value:
+      then:
+        - text_sensor.template.publish:
+            id: uptime_human
+            state: !lambda |-
+              int seconds = round(id(uptime_sensor).get_raw_state());
+              int days = seconds / (24 * 3600);
+              seconds = seconds % (24 * 3600);
+              int hours = seconds / 3600;
+              seconds = seconds % 3600;
+              int minutes = seconds /  60;
+              seconds = seconds % 60;
+              return (
+                (days ? to_string(days) + "d " : "") +
+                (hours ? to_string(hours) + "h " : "") +
+                (minutes ? to_string(minutes) + "m " : "") +
+                (to_string(seconds) + "s")
+              ).c_str();
+  # 1. SHT45 — Primary Temp & Humidity (Change-Driven)
+  - platform: sht4x
+    address: 0x44
+    update_interval: 15s
+    temperature:
+      name: "Temperature"
+      id: temperature
+      filters:
+        - delta: 0.1   # Only publish on >= 0.1 °C change
+    humidity:
+      name: "Humidity"
+      id: humidity
+      filters:
+        - delta: 0.5   # Only publish on >= 0.5 % RH change
+  # 3. Built-in Absolute Humidity calculation (outputs in g/m³)
+  - platform: absolute_humidity
+    name: "Room Absolute Humidity"
+    temperature: temperature
+    humidity: humidity
+    equation: WOBUS # Default and most accurate equation (options: WOBUS, BUCK, TETENS)
+  # 4. Built-in Dew Point calculation (outputs in °C)
+  - platform: dew_point
+    name: "Room Dew Point"
+    temperature: temperature
+    humidity: humidity
+  - platform: bme680
+    address: 0x76
+    update_interval: 15s
+    temperature:
+      name: "BME680 Internal Temp"
+      internal: true
+    humidity:
+      name: "BME680 Internal Humidity"
+      internal: true
+    pressure:
+      name: "BME680 Internal Pressure"
+      internal: true
+    gas_resistance:
+      name: "Outside Gas Resistance"
+      id: gas_resistance
+      filters:
+        - delta: 5%    # Only publish if gas resistance shifts by >= 5%
+  - platform: template
+    name: "Indoor Air Quality"
+    id: iaq
+    icon: "mdi:gauge"
+    unit_of_measurement: "IAQ"
+    state_class: "measurement"
+    update_interval: 60s
+    lambda: |-
+      float r = id(gas_resistance).state;
+      float h = id(humidity).state;
+      if (isnan(r) || isnan(h) || r <= 0.0f) {
+        return {};
+      }
+      // Raw compensated gas index (typically ~9-17)
+      float comp = log(r) + 0.04f * h;
+      // Tune 'clean_ref' to your typical clean-air 'comp' value (higher resistance = cleaner air)
+      const float clean_ref = 14.0f;
+      // Map drop below clean_ref onto a 0-500 scale (0 = cleanest, higher = worse)
+      float score = (clean_ref - comp) * 100.0f;
+      if (score < 0.0f) score = 0.0f;
+      if (score > 500.0f) score = 500.0f;
+      return score;
+    filters:
+      - delta: 2.0

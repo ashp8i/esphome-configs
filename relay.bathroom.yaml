@@ -21,6 +21,7 @@ packages:
   - !include packages/base/debug-ota-enc-enabled.yaml
   - !include packages/devices/relay.shelly-plus-2pm-bathroom.yaml
   - !include packages/automation/light-mqtt-2-lonsonho-bath-fan.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/common/mqtt.yaml
   - !include packages/common/button.yaml

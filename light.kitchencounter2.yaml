@@ -12,6 +12,7 @@ substitutions:
 packages:
   - !include packages/base/production.yaml
   - !include packages/devices/light.miboxer-fut-035w-esp32-c3.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/common/binary-sensor.yaml
   - !include packages/common/button.yaml

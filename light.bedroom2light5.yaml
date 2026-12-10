@@ -21,6 +21,7 @@ packages:
   - !include packages/base/debug.yaml
 #  - !include packages/base/debug-ota-enc-enabled.yaml
   - !include packages/devices/light.lumary-9w-downlight-us-sd4b4-1-esp32-c3-wroom-05.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/global/mqtt-automation.yaml
   - !include packages/automation/light-mqtt-4-button-rgbcct.yaml

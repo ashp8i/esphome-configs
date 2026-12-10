@@ -15,6 +15,7 @@ substitutions:
 packages:
   - !include packages/base/debug.yaml
   - !include packages/devices/light.zhunited-40w-jl-02-esp32-c3.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/global/mqtt-automation.yaml
   - !include packages/automation/light-mqtt-bathroom.yaml

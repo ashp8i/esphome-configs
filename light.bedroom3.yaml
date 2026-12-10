@@ -25,6 +25,7 @@ packages:
   - !include packages/devices/light.offdarks-lxd-xgp-28w-esp32.yaml
   - !include packages/global/rgbcct.yaml
   - !include packages/automation/light-mqtt-4-button-rgbcct.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/common/sensor.yaml
   - !include packages/common/button.yaml

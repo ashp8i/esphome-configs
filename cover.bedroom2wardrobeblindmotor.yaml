@@ -12,6 +12,7 @@ substitutions:
 packages:
   - !include packages/base/debug-tuya-verbose.yaml
   - !include packages/devices/curtain.zemismart-zm25rw01-esp32-s3.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/common/mqtt.yaml
   - !include packages/common/binary-sensor.yaml

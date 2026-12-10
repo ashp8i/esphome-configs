@@ -20,6 +20,7 @@ packages:
   - !include packages/base/debug.yaml
   - !include packages/devices/relay.shelly-plus-1pm-solo-light.yaml
   - !include packages/automation/light-mqtt-1-lonsonho.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/common/button.yaml
   - !include packages/common/text-sensor.yaml

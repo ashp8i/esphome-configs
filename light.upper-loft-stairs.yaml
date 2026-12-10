@@ -16,6 +16,7 @@ substitutions:
 
 packages:
   - !include packages/base/debug.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/devices/light.lumary-18w-downlight-esp32-c3.yaml
   - !include packages/global/mqtt-automation.yaml

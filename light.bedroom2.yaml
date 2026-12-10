@@ -14,6 +14,7 @@ substitutions:
 packages:
   - !include packages/base/debug.yaml
   - !include packages/devices/light.miboxer-wb5-esp32-c3-bed-2.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/automation/light-mqtt-2-button.yaml
   - !include packages/common/binary-sensor.yaml

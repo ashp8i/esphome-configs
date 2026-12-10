@@ -10,6 +10,7 @@ substitutions:
 packages:
   - !include packages/base/debug-c6.yaml
   - !include packages/devices/radio.esp32-c6-zigbee.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/common/binary-sensor.yaml
   - !include packages/common/button.yaml

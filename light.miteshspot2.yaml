@@ -25,6 +25,7 @@ packages:
   - !include packages/base/production-esp8266.yaml
   - !include packages/devices/bulb.athom-gu10.yaml
   - !include packages/automation/light-mqtt-4-button-rgbcct.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/common/mqtt.yaml
   - !include packages/common/binary-sensor.yaml

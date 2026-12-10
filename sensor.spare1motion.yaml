@@ -18,6 +18,7 @@ substitutions:
 packages:
   - !include packages/base/production.yaml
   - !include packages/devices/sensor.zy-m100-esp32-c3.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/common/mqtt.yaml
   - !include packages/common/button.yaml

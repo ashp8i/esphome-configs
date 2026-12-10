@@ -20,7 +20,8 @@ packages:
   - !include packages/base/debug-ota-enc-enabled.yaml
 #  - !include packages/devices/sensor.megasensor-ld2450-esp32-s3-pico.yaml
   - !include packages/devices/sensor.megasensor-esp32-s3-pico.yaml
-#  - !include packages/common/api.yaml
+#  - !include packages/debug/minimal.yaml
+  - !include packages/common/api.yaml
 #  - !include packages/common/mqtt.yaml
 #  - !include packages/global/hlk-ld2450.yaml
 #  - !include packages/scripts/hlk-ld2450-globals.yaml
@@ -32,6 +33,7 @@ packages:
 #  - !include packages/text-sensor/megasensor-ld2450.yaml
 #  - !include packages/select/hlk-ld2450.yaml
 #  - !include packages/automation/mmwave.hlk-ld2450.yaml
+  - !include packages/debug/minimal.yaml
   - !include packages/common/api.yaml
   - !include packages/common/mqtt.yaml
   - !include packages/global/hlk-ld2410.yaml

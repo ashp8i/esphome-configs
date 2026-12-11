@@ -29,5 +29,5 @@ packages:
   - !include packages/common/mqtt.yaml
   - !include packages/common/binary-sensor.yaml
   - !include packages/common/button.yaml
-  - !include packages/common/sensor-die-temp.yaml
+  - !include packages/common/sensor.yaml
   - !include packages/common/text-sensor.yaml

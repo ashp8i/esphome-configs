@@ -27,6 +27,18 @@ sensor:
                 (minutes ? to_string(minutes) + "m " : "") +
                 (to_string(seconds) + "s")
               ).c_str();
+  - platform: internal_temperature
+    name: "SoC Temperature"
+    update_interval: 60s
+    entity_category: diagnostic
+    unit_of_measurement: °C
+    accuracy_decimals: 1
+    filters:
+        - delta: 0.1   # Only publish on >= 0.1 °C change
+  - platform: debug
+    free:
+      name: "Free Heap"
+      entity_category: diagnostic
   # Shelly Plus 2PM Power Sensors
   #temperature sensor
   - platform: ntc

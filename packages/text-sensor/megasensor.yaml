@@ -12,6 +12,10 @@ text_sensor:
     name: ${friendly_name} Uptime Human Readable
     id: uptime_human
     icon: mdi:clock-start
+  - platform: debug
+    reset_reason:
+      name: "Reset Reason"
+      entity_category: diagnostic
   - platform: ld2410
     version:
       name: Firmware version

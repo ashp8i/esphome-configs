@@ -32,6 +32,10 @@ text_sensor:
     target_3:
       direction:
         name: "Target-3 Direction"
+  - platform: debug
+    reset_reason:
+      name: "Reset Reason"
+      entity_category: diagnostic
   - platform: template
     name: "BME680 IAQ Classification"
     icon: "mdi:checkbox-marked-circle-outline"

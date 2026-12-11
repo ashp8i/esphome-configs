@@ -21,7 +21,6 @@ substitutions:
   frequency_ww: 1000 Hz
 
 packages:
-#  - !include packages/base/debug-ota-enc-enabled.yaml
   - !include packages/base/production-esp8266.yaml
   - !include packages/devices/bulb.athom-gu10.yaml
   - !include packages/automation/light-mqtt-4-button-rgbcct.yaml
@@ -30,5 +29,5 @@ packages:
   - !include packages/common/mqtt.yaml
   - !include packages/common/binary-sensor.yaml
   - !include packages/common/button.yaml
-  - !include packages/common/sensor-die-temp.yaml
+  - !include packages/common/sensor.yaml
   - !include packages/common/text-sensor.yaml

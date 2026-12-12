@@ -130,13 +130,13 @@ sensor:
         - delta: 0.5 # Only publish on >= 0.5 % RH change
   # 3. Built-in Absolute Humidity calculation (outputs in g/m³)
   - platform: absolute_humidity
-    name: "Room Absolute Humidity"
+    name: "Absolute Humidity"
     temperature: temperature
     humidity: humidity
     equation: WOBUS # Default and most accurate equation (options: WOBUS, BUCK, TETENS)
   # 4. Built-in Dew Point calculation (outputs in °C)
   - platform: dew_point
-    name: "Room Dew Point"
+    name: "Dew Point"
     temperature: temperature
     humidity: humidity
   # 5. BME680

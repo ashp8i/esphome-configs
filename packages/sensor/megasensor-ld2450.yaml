@@ -107,17 +107,45 @@ sensor:
         name: Zone-3 Still Target Count
       moving_target_count:
         name: Zone-3 Moving Target Count
+  # 1. BMP388 — Barometric Pressure Only (Change-Driven)
   - platform: bmp3xx_i2c
+    address: 0x77
+    update_interval: 15s
     temperature:
-      name: "Temperature (BMP388)"
-      oversampling: 16x
+      name: "BMP388 Internal Temp"
       internal: true
+      oversampling: 2x
     pressure:
       name: "Pressure"
-    address: 0x77
-    update_interval: 60s
+      oversampling: 16x
+      id: barometric_pressure
+      filters:
+        - sliding_window_moving_average:
+            window_size: 4
+            send_every: 1
+        - delta: 0.15
+  # 2. SHT45 — Primary Temp & Humidity (Change-Driven)
   - platform: sht4x
+    address: 0x44
+    update_interval: 15s
     temperature:
       name: "Temperature"
+      id: temperature
+      filters:
+        - delta: 0.1 # Only publish on >= 0.1 °C change
     humidity:
-      name: "Relative Humidity"
+      name: "Humidity"
+      id: humidity
+      filters:
+        - delta: 0.5 # Only publish on >= 0.5 % RH change
+  # 3. Built-in Absolute Humidity calculation (outputs in g/m³)
+  - platform: absolute_humidity
+    name: "Absolute Humidity"
+    temperature: temperature
+    humidity: humidity
+    equation: WOBUS # Default and most accurate equation (options: WOBUS, BUCK, TETENS)
+  # 4. Built-in Dew Point calculation (outputs in °C)
+  - platform: dew_point
+    name: "Dew Point"
+    temperature: temperature
+    humidity: humidity
